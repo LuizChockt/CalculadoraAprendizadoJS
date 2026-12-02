@@ -11,7 +11,7 @@ Uma calculadora web criada originalmente como exercício de aprendizagem em 2023
 - Soma, subtração, multiplicação e divisão com precedência de operações.
 - Parênteses, sinais negativos e decimais com ponto ou vírgula.
 - Expressões coladas com `×`, `÷` e `−`, como `6 × (2 − 1)`.
-- Entrada por teclado e botões; Enter no campo calcula e Esc limpa.
+- Entrada por teclado e botões. Usa `=` ou Enter no campo para calcular e Esc para limpar.
 - Histórico das cinco últimas operações durante a sessão.
 - Feedback para expressões inválidas e divisão por zero.
 - Cópia do resultado quando o navegador permite acesso à área de transferência.
