@@ -66,6 +66,6 @@ export function calculate(expression) {
   return Object.is(result, -0) ? 0 : result;
 }
 
-export function formatResult(value) {
-  return new Intl.NumberFormat('pt-BR', { maximumSignificantDigits: 12 }).format(value);
+export function formatResult(value, { useGrouping = true } = {}) {
+  return new Intl.NumberFormat('pt-BR', { maximumSignificantDigits: 12, useGrouping }).format(value);
 }

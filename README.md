@@ -14,7 +14,7 @@ Uma calculadora web criada originalmente como exercício de aprendizagem em 2023
 - Entrada por teclado e botões. Usa `=` ou Enter no campo para calcular e Esc para limpar.
 - Histórico das cinco últimas operações durante a sessão.
 - Feedback para expressões inválidas e divisão por zero.
-- Cópia do resultado quando o navegador permite acesso à área de transferência.
+- **Copiar resultado** usa a precisão exibida e omite o separador de milhar. Assim, `1.234,5` é copiado como `1234,5` para usar em outra operação.
 - Interface que acompanha os temas claro e escuro do sistema.
 
 ## Executar

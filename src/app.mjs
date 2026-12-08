@@ -78,7 +78,7 @@ document.addEventListener('keydown', (event) => {
 document.querySelector('#copy').addEventListener('click', async () => {
   if (answer === null) { message.textContent = 'Calcule um resultado antes de copiar.'; return; }
   try {
-    await navigator.clipboard.writeText(String(answer));
+    await navigator.clipboard.writeText(formatResult(answer, { useGrouping: false }));
     message.textContent = 'Resultado copiado.';
   } catch {
     message.textContent = 'Seleciona o resultado para copiar neste navegador.';

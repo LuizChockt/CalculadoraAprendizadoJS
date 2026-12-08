@@ -36,3 +36,17 @@ test('formats floating-point output for Brazilian Portuguese', () => {
   assert.equal(formatResult(calculate('0.1 + 0.2')), '0,3');
   assert.equal(formatResult(1234.5), '1.234,5');
 });
+
+test('formats copied results with display precision and no thousands separator', () => {
+  for (const [input, expected] of [
+    ['0,1 + 0,2', '0,3'],
+    ['1234,5', '1234,5'],
+    ['1 / 10000000', '0,0000001'],
+    ['1 / 3', '0,333333333333'],
+  ]) {
+    const result = calculate(input);
+    const copied = formatResult(result, { useGrouping: false });
+    assert.equal(copied, expected);
+    assert.equal(formatResult(calculate(copied)), formatResult(result));
+  }
+});
