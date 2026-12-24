@@ -8,7 +8,7 @@ Uma calculadora web criada originalmente como exercício de aprendizagem em 2023
 
 ## O que faz
 
-- Soma, subtração, multiplicação e divisão com precedência de operações.
+- Soma, subtração, multiplicação e divisão com precedência de operações. Por exemplo, `2 + 3 * 4` resulta em `14`.
 - Parênteses, sinais negativos e decimais com ponto ou vírgula.
 - Expressões coladas com `×`, `÷` e `−`, como `6 × (2 − 1)`.
 - Entrada por teclado e botões. Usa `=` ou Enter no campo para calcular e Esc para limpar.
