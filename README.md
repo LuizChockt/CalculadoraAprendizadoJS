@@ -1,6 +1,6 @@
 # Calculadora JavaScript
 
-Uma calculadora web criada originalmente como exercício de aprendizagem em 2023 e reorganizada nesta versão com interface responsiva, módulos JavaScript e testes.
+Comecei esta calculadora em 2023, quando estava aprendendo JavaScript. Hoje ela aceita uma expressão inteira e permite voltar a uma conta para mudar só uma parte.
 
 [**Experimentar a calculadora →**](https://luizchockt.github.io/CalculadoraAprendizadoJS/)
 
@@ -12,8 +12,9 @@ Uma calculadora web criada originalmente como exercício de aprendizagem em 2023
 - Parênteses, sinais negativos e decimais com ponto ou vírgula.
 - Expressões coladas com `×`, `÷` e `−`, como `6 × (2 − 1)`.
 - Entrada por teclado e botões. Usa `=` ou Enter no campo para calcular e Esc para limpar.
-- Histórico das cinco últimas operações durante a sessão.
-- Feedback para expressões inválidas e divisão por zero.
+- Seleciona uma das cinco últimas operações para recuperar a expressão e o resultado. Edita a conta e pressiona Enter para recalcular.
+- **Limpar histórico** apaga a lista e mantém a conta atual. Ao recarregar a página, tudo é apagado.
+- Avisa quando a expressão está incompleta ou há uma divisão por zero.
 - **Copiar resultado** usa a precisão exibida e omite o separador de milhar. Assim, `1.234,5` é copiado como `1234,5` para usar em outra operação.
 - Interface que acompanha os temas claro e escuro do sistema.
 
@@ -59,10 +60,6 @@ Cobertura de comportamento: precedência, agrupamento, sinais, decimais, entrada
 ## Limites
 
 É um projeto de estudo, não uma calculadora financeira ou científica. Usa números de ponto flutuante do JavaScript e apresenta até 12 algarismos significativos. Não aceita potência, porcentagem, funções ou notação científica. O histórico é mantido somente na sessão.
-
-## Origem e evolução
-
-A versão inicial foi um exercício acadêmico para aprender HTML, CSS e JavaScript. A revisão preserva esse contexto e trabalha organização, validação e apresentação.
 
 ## Licença
 

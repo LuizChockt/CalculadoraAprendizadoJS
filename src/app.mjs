@@ -5,7 +5,8 @@ const input = document.querySelector('#expression');
 const result = document.querySelector('#result');
 const message = document.querySelector('#message');
 const historyList = document.querySelector('#history');
-const history = [];
+const clearHistory = document.querySelector('#clear-history');
+const emptyHistory = historyList.firstElementChild;
 let answer = null;
 
 function clearError() {
@@ -34,18 +35,41 @@ function append(value) {
   inputChanged();
 }
 
+function showResult(value) {
+  answer = value;
+  result.textContent = formatResult(value);
+  clearError();
+}
+
+function remember(expression, value) {
+  const item = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = `${expression} = ${formatResult(value)}`;
+  button.setAttribute('aria-label', `Reutilizar ${button.textContent}`);
+  button.addEventListener('click', () => {
+    input.value = expression;
+    showResult(value);
+    input.focus();
+    input.setSelectionRange(expression.length, expression.length);
+  });
+  item.append(button);
+  emptyHistory.remove();
+  historyList.prepend(item);
+  if (historyList.childElementCount > 5) historyList.lastElementChild.remove();
+  clearHistory.hidden = false;
+}
+
+clearHistory.addEventListener('click', () => {
+  historyList.replaceChildren(emptyHistory);
+  clearHistory.hidden = true;
+  input.focus();
+});
+
 function evaluate() {
   try {
-    answer = calculate(input.value);
-    result.textContent = formatResult(answer);
-    clearError();
-    history.unshift(`${input.value} = ${formatResult(answer)}`);
-    history.splice(5);
-    historyList.replaceChildren(...history.map((entry) => {
-      const item = document.createElement('li');
-      item.textContent = entry;
-      return item;
-    }));
+    showResult(calculate(input.value));
+    remember(input.value, answer);
   } catch (error) {
     answer = null;
     result.textContent = '—';
