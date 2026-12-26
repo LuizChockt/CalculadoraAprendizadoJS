@@ -17,6 +17,12 @@ test('accepts the operators shown on the keypad in pasted expressions', () => {
   assert.equal(calculate('−(6 × 2) ÷ 3'), -4);
   assert.equal(calculate('9 − 1,5 × 2'), 6);
 });
+test('respects parentheses and precedence with decimal commas', () => {
+  assert.equal(calculate('(1,5 + 2,5) * 2'), 8);
+  assert.equal(calculate('1,5 + 2,5 * 2'), 6.5);
+  assert.equal(calculate('8 ÷ (1,5 + 2,5)'), 2);
+  assert.throws(() => calculate('8 ÷ (1,5 − 1.5)'), /dividir por zero/);
+});
 test('reports malformed expressions and division by zero', () => {
   for (const input of ['', ' ', '2 +', '1..2', '()', '(1 + 2', '1 2', '2(3)', '0 / 0', '5 / 0']) {
     assert.throws(() => calculate(input), Error, input);
