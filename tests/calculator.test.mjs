@@ -7,6 +7,14 @@ test('respects precedence, parentheses and whitespace', () => {
   assert.equal(calculate('(2 + 3) * 4'), 20);
   assert.equal(calculate(' 18 / (2 + 1) '), 6);
 });
+test('evaluates operators of equal precedence from left to right unless grouped', () => {
+  assert.equal(calculate('24 ÷ 6 × 2'), 8);
+  assert.equal(calculate('24 ÷ (6 × 2)'), 2);
+  assert.equal(calculate('24 / 6 / 2'), 2);
+  assert.equal(calculate('24 / (6 / 2)'), 8);
+  assert.equal(calculate('10 − 3 − 2'), 5);
+  assert.equal(calculate('10 − (3 − 2)'), 9);
+});
 test('accepts decimal point, decimal comma and unary signs', () => {
   assert.equal(calculate('1,5 + .5'), 2);
   assert.equal(calculate('-(2 + 3) * -2'), 10);
